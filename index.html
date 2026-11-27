@@ -122,7 +122,7 @@
     }
 
     .hud-pill {
-      background: rgba(255, 255, 255, 0.94);
+      background: #ffffff;
       padding: 7px 16px;
       border-radius: 30px;
       font-size: 1.05rem;
@@ -153,13 +153,12 @@
 
     .icon-btn:hover { transform: scale(1.1); }
 
-    /* Burbuja de texto de la historia del Lorax */
     .lorax-speech {
       position: absolute;
       top: 66px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.97);
+      background: #ffffff;
       border: 5px solid #ff9800;
       border-radius: 28px;
       padding: 12px 26px;
@@ -403,7 +402,7 @@
       align-items: center;
       gap: 12px;
       z-index: 22;
-      background: rgba(255, 255, 255, 0.94);
+      background: #ffffff;
       padding: 16px 22px;
       border-radius: 28px;
       border: 4px solid #4fc3f7;
@@ -501,10 +500,11 @@
       100% { transform: scale(1); }
     }
 
+    /* Fondo sólido y nítido para la pantalla de bienvenida */
     #start-screen {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.92) 0%, rgba(232,245,233,0.96) 100%);
+      background: linear-gradient(180deg, #e0f7fa 0%, #f1f8e9 100%);
       z-index: 50;
       display: flex;
       flex-direction: column;
@@ -751,7 +751,11 @@
 
     let currentSpokenText = "";
     function loraxSpeak(mainLine, subLine = "") {
-      currentSpokenText = subLine ? `${mainLine} ${subLine}` : mainLine; const bubble = document.getElementById('lorax-bubble'); bubble.innerHTML = subLine ? `"${mainLine}"<span class="story-line-sub">"${subLine}"</span>` : `"${mainLine}"`;
+      currentSpokenText = subLine ? `${mainLine} ${subLine}` : mainLine;
+      const bubble = document.getElementById('lorax-bubble');
+      bubble.innerHTML = subLine
+        ? `"${mainLine}"<span class="story-line-sub">"${subLine}"</span>`
+        : `"${mainLine}"`;
 
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -764,15 +768,13 @@
     }
 
     function repeatCurrentLine() {
-      if (currentSpokenText) {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utt = new SpeechSynthesisUtterance(currentSpokenText);
-          utt.lang = 'en-US';
-          utt.rate = 0.88;
-          utt.pitch = 1.25;
-          window.speechSynthesis.speak(utt);
-        }
+      if (currentSpokenText && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(currentSpokenText);
+        utt.lang = 'en-US';
+        utt.rate = 0.88;
+        utt.pitch = 1.25;
+        window.speechSynthesis.speak(utt);
       }
     }
 
@@ -838,7 +840,8 @@
           <path d="M 68 72 Q 86 60 102 74" stroke="#ffea00" stroke-width="11" fill="none" stroke-linecap="round"/>
           <path d="M 118 74 Q 134 60 152 72" stroke="#ffea00" stroke-width="11" fill="none" stroke-linecap="round"/>
 
-          ${eyesSVG}${mouthSVG}
+          ${eyesSVG}
+          ${mouthSVG}
 
           <g id="lorax-mustache-group" class="${mustacheClass}">
             <path d="M 110 116 C 85 104, 42 115, 36 144 C 48 142, 60 137, 68 148 C 82 144, 98 138, 110 132 C 122 138, 138 144, 152 148 C 160 137, 172 142, 184 144 C 178 115, 135 104, 110 116 Z" fill="url(#mustacheGrad)" stroke="#f9a825" stroke-width="2"/>
@@ -981,4 +984,317 @@
             <div id="soil-hole" class="covered"></div>
           </div>
 
-          <div id="rain-cloud" onclick="make
+          <div id="rain-cloud" onclick="makeItRain()">
+            <svg viewBox="0 0 200 120" width="100%" height="100%">
+              <path d="M45,95 H155 A32,32 0 0,0 155,35 A45,45 0 0,0 70,28 A28,28 0 0,0 45,95 Z" fill="#90caf9" stroke="#42a5f5" stroke-width="4"/>
+              <circle cx="85" cy="60" r="5" fill="#1565c0"/>
+              <circle cx="115" cy="60" r="5" fill="#1565c0"/>
+              <path d="M 92 72 Q 100 80 108 72" stroke="#1565c0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div id="watering-can" title="Drag me to the soil!">
+            <svg viewBox="0 0 140 120" width="100%" height="100%">
+              <path d="M 45 45 L 15 25 L 10 35 L 42 60 Z" fill="#26c6da"/>
+              <ellipse cx="12" cy="30" rx="5" ry="10" fill="#00acc1" transform="rotate(-30 12 30)"/>
+              <rect x="42" y="38" width="58" height="58" rx="14" fill="#00bcd4" stroke="#00838f" stroke-width="3"/>
+              <path d="M 100 45 C 125 45, 125 85, 100 85" stroke="#00838f" stroke-width="8" fill="none"/>
+            </svg>
+          </div>
+        `;
+        setupWateringCanDrag();
+      }
+
+      else if (idx === 3) {
+        badge.innerText = '4 / 5 • 🌬️ AIR & WIND';
+        updateLorax('smile', 'breeze', 'lorax-idle');
+        loraxSpeak("Can you make some wind?", "Let's blow together!");
+
+        zone.innerHTML = `
+          <div id="soil-mound" class="wet">
+            <div id="soil-hole" class="covered"></div>
+          </div>
+
+          <div class="wind-panel">
+            <button class="big-kid-btn blue" id="mic-enable-btn" onclick="enableMicrophone()">
+              🎤 USE MICROPHONE
+            </button>
+            <div class="mic-meter-wrap" id="mic-meter-box" style="display:none;">
+              <div id="mic-meter-fill"></div>
+            </div>
+            <button class="big-kid-btn" onmousedown="triggerBigWind()" ontouchstart="triggerBigWind()">
+              🌬️ MAKE WIND!
+            </button>
+          </div>
+        `;
+      }
+
+      else if (idx === 4) {
+        badge.innerText = '5 / 5 • 🌸 GROW!';
+        updateLorax('surprised', 'breeze', 'lorax-jump');
+        loraxSpeak("Look! Look!", "It's growing!");
+
+        zone.innerHTML = `
+          <div id="soil-mound" class="wet"></div>
+          <div id="plant-container" onclick="growFlowerStep()">
+            <svg id="flower-svg" viewBox="0 0 220 320" width="100%" height="100%">
+              <path id="plant-stem" d="M 110 295 Q 105 275 110 255" stroke="#43a047" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <path id="leaf-left" d="M 108 270 Q 82 258 88 278 Q 102 282 108 270 Z" fill="#66bb6a"/>
+              <path id="leaf-right" d="M 112 265 Q 138 253 132 273 Q 118 277 112 265 Z" fill="#81c784"/>
+              <g id="bloom-head" transform="translate(110, 110) scale(0)">
+                <circle cx="0" cy="-34" r="24" fill="#ff4081"/>
+                <circle cx="32" cy="-12" r="24" fill="#ff80ab"/>
+                <circle cx="22" cy="28" r="24" fill="#ff4081"/>
+                <circle cx="-22" cy="28" r="24" fill="#ff80ab"/>
+                <circle cx="-32" cy="-12" r="24" fill="#ff4081"/>
+                <circle cx="0" cy="0" r="22" fill="#ffea00" stroke="#fbc02d" stroke-width="3"/>
+                <circle cx="-7" cy="-4" r="3" fill="#3e2723"/>
+                <circle cx="7" cy="-4" r="3" fill="#3e2723"/>
+                <path d="M -7 6 Q 0 13 7 6" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+        `;
+        flowerStage = 0;
+      }
+    }
+
+    function setupSeedDrag() {
+      const seed = document.getElementById('magic-seed');
+      const mound = document.getElementById('soil-mound');
+      const hole = document.getElementById('soil-hole');
+      let dragging = false;
+      let planted = false;
+
+      seed.addEventListener('pointerdown', (e) => {
+        if (planted) return;
+        dragging = true;
+        playSFX('sparkle');
+        spawnSparkles(e.clientX, e.clientY, 8);
+        seed.setPointerCapture(e.pointerId);
+      });
+
+      seed.addEventListener('pointermove', (e) => {
+        if (!dragging || planted) return;
+        const frameRect = document.getElementById('app-frame').getBoundingClientRect();
+        seed.style.left = (e.clientX - frameRect.left - 34) + 'px';
+        seed.style.top = (e.clientY - frameRect.top - 34) + 'px';
+        seed.style.bottom = 'auto';
+      });
+
+      seed.addEventListener('pointerup', () => {
+        if (!dragging || planted) return;
+        dragging = false;
+
+        const seedRect = seed.getBoundingClientRect();
+        const moundRect = mound.getBoundingClientRect();
+
+        const overlap = !(
+          seedRect.right < moundRect.left ||
+          seedRect.left > moundRect.right ||
+          seedRect.bottom < moundRect.top ||
+          seedRect.top > moundRect.bottom
+        );
+
+        if (overlap) {
+          planted = true;
+          seed.style.display = 'none';
+          hole.classList.add('covered');
+          playSFX('celebrate');
+          spawnSparkles(moundRect.left + 110, moundRect.top + 30, 18);
+          updateLorax('laugh', 'breeze', 'lorax-jump');
+          loraxSpeak("Yay! Good job!", "Sleep tight, little seed!");
+          document.getElementById('next-scene-btn').style.display = 'block';
+        }
+      });
+    }
+
+    function wakeUpSun() {
+      const sun = document.getElementById('interactive-sun');
+      playSFX('sun');
+      sun.classList.add('sun-awake');
+      document.getElementById('sun-beams').style.opacity = '1';
+      document.getElementById('app-frame').classList.add('sun-boost');
+
+      const rect = sun.getBoundingClientRect();
+      spawnSparkles(rect.left + 70, rect.top + 70, 20);
+
+      updateLorax('closed', 'breeze', 'lorax-happy');
+      loraxSpeak("Mmm! Warm sunshine!", "Raise your arms like sun rays!");
+      document.getElementById('next-scene-btn').style.display = 'block';
+    }
+
+    let waterCount = 0;
+    function spawnRaindrops(originX, originY, amount = 14) {
+      const frame = document.getElementById('app-frame');
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          playSFX('drop');
+          const drop = document.createElement('div');
+          drop.className = 'raindrop';
+          drop.style.left = (originX + (Math.random() * 110 - 55)) + 'px';
+          drop.style.top = originY + 'px';
+          frame.appendChild(drop);
+          setTimeout(() => drop.remove(), 800);
+        }, i * 70);
+      }
+
+      waterCount++;
+      if (waterCount >= 1) {
+        document.getElementById('soil-mound').classList.add('wet');
+        updateLorax('laugh', 'breeze', 'lorax-jump');
+        loraxSpeak("Drip, drop!", "Drink up, little seed!");
+        document.getElementById('next-scene-btn').style.display = 'block';
+      }
+    }
+
+    function makeItRain() {
+      const cloud = document.getElementById('rain-cloud');
+      const rect = cloud.getBoundingClientRect();
+      const frameRect = document.getElementById('app-frame').getBoundingClientRect();
+      spawnRaindrops(rect.left - frameRect.left + 95, rect.top - frameRect.top + 85, 16);
+    }
+
+    function setupWateringCanDrag() {
+      waterCount = 0;
+      const can = document.getElementById('watering-can');
+      const mound = document.getElementById('soil-mound');
+      let dragging = false;
+
+      can.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        can.setPointerCapture(e.pointerId);
+      });
+
+      can.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const frameRect = document.getElementById('app-frame').getBoundingClientRect();
+        can.style.left = (e.clientX - frameRect.left - 55) + 'px';
+        can.style.top = (e.clientY - frameRect.top - 50) + 'px';
+        can.style.right = 'auto';
+        can.style.bottom = 'auto';
+
+        const canRect = can.getBoundingClientRect();
+        const moundRect = mound.getBoundingClientRect();
+        if (Math.abs(canRect.left - moundRect.left) < 160 && canRect.top < moundRect.top) {
+          if (!can.classList.contains('pouring')) {
+            can.classList.add('pouring');
+            spawnRaindrops(canRect.left - frameRect.left + 10, canRect.top - frameRect.top + 45, 12);
+          }
+        }
+      });
+
+      can.addEventListener('pointerup', () => {
+        dragging = false;
+        can.classList.remove('pouring');
+      });
+    }
+
+    let windCooldown = false;
+    function triggerBigWind() {
+      if (windCooldown) return;
+      windCooldown = true;
+
+      playSFX('wind');
+      updateLorax('surprised', 'wind', 'lorax-happy');
+      loraxSpeak("WHOA! What a BIG wind!", "Hahaha!");
+
+      document.getElementById('tree-1').classList.add('sway-fast');
+      document.getElementById('tree-2').classList.add('sway-fast');
+
+      const frame = document.getElementById('app-frame');
+      for (let i = 0; i < 14; i++) {
+        setTimeout(() => {
+          const leaf = document.createElement('div');
+          leaf.className = 'flying-leaf';
+          leaf.style.top = (120 + Math.random() * 340) + 'px';
+          leaf.style.background = i % 2 === 0 ? '#ff7043' : '#ffca28';
+          frame.appendChild(leaf);
+          setTimeout(() => leaf.remove(), 1400);
+        }, i * 80);
+      }
+
+      document.getElementById('next-scene-btn').style.display = 'block';
+
+      setTimeout(() => {
+        updateLorax('laugh', 'breeze', 'lorax-idle');
+        document.getElementById('tree-1').classList.remove('sway-fast');
+        document.getElementById('tree-2').classList.remove('sway-fast');
+        windCooldown = false;
+      }, 1700);
+    }
+
+    async function enableMicrophone() {
+      const btn = document.getElementById('mic-enable-btn');
+      const meterBox = document.getElementById('mic-meter-box');
+      const meterFill = document.getElementById('mic-meter-fill');
+
+      try {
+        ensureAudio();
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        btn.innerText = '🎤 BLOW NOW!';
+        btn.style.background = '#43a047';
+        meterBox.style.display = 'block';
+
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+        function checkBlow() {
+          analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+          const avg = sum / dataArray.length;
+          const percent = Math.min(100, Math.round(avg * 1.8));
+          meterFill.style.width = percent + '%';
+
+          if (avg > 34) {
+            triggerBigWind();
+          }
+          micAnimId = requestAnimationFrame(checkBlow);
+        }
+        checkBlow();
+      } catch (err) {
+        btn.innerText = '🎤 MIC BLOCKED — USE BUTTON BELOW';
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+      }
+    }
+
+    let flowerStage = 0;
+    function growFlowerStep() {
+      flowerStage++;
+      const stem = document.getElementById('plant-stem');
+      const leafL = document.getElementById('leaf-left');
+      const leafR = document.getElementById('leaf-right');
+      const bloom = document.getElementById('bloom-head');
+      const rect = document.getElementById('plant-container').getBoundingClientRect();
+
+      playSFX('grow');
+      spawnSparkles(rect.left + 110, rect.top + 180, 15);
+
+      if (flowerStage === 1) {
+        stem.setAttribute('d', 'M 110 295 Q 100 230 110 185');
+        leafL.setAttribute('d', 'M 107 235 Q 60 215 72 248 Q 95 255 107 235 Z');
+        leafR.setAttribute('d', 'M 113 215 Q 160 195 148 228 Q 125 235 113 215 Z');
+        loraxSpeak("Grow, little seed, grow!", "Tap again!");
+        updateLorax('laugh', 'breeze', 'lorax-jump');
+      } else if (flowerStage >= 2) {
+        stem.setAttribute('d', 'M 110 295 Q 102 200 110 115');
+        bloom.style.transition = 'transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        bloom.setAttribute('transform', 'translate(110, 110) scale(1.25)');
+        playSFX('celebrate');
+        spawnSparkles(rect.left + 110, rect.top + 90, 28);
+        updateLorax('laugh', 'breeze', 'lorax-jump');
+        loraxSpeak("We did it! Thank you, Nature Helpers!", "Look at our beautiful flower!");
+        document.getElementById('next-scene-btn').style.display = 'block';
+      }
+    }
+
+    document.getElementById('start-lorax-preview').innerHTML = renderLoraxSVG('smile', 'breeze');
+  </script>
+</body>
+</html>
