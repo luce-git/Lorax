@@ -15,8 +15,6 @@
       --sky-bottom: #e1f5fe;
       --grass-light: #81c784;
       --grass-dark: #4caf50;
-      --soil-dry: #a1887f;
-      --soil-wet: #4e342e;
     }
 
     * {
@@ -37,7 +35,6 @@
       overflow: hidden;
     }
 
-    /* Contenedor tipo pantalla de juego 16:9 responsivo */
     #app-frame {
       width: 100vw;
       height: 100vh;
@@ -58,12 +55,10 @@
       }
     }
 
-    /* Iluminación cálida del sol */
     .sun-boost {
       filter: brightness(1.08) saturate(1.15);
     }
 
-    /* Fondo del bosque mágico (Árboles, nubes, flores, mariposas) */
     .forest-bg {
       position: absolute;
       inset: 0;
@@ -87,7 +82,6 @@
       100% { transform: rotate(7deg) skewX(3deg); }
     }
 
-    /* Nubes decorativas */
     .bg-cloud {
       position: absolute;
       opacity: 0.85;
@@ -99,7 +93,6 @@
       100% { transform: translateX(1250px); }
     }
 
-    /* Mariposa animada */
     .butterfly {
       position: absolute;
       width: 36px;
@@ -116,10 +109,9 @@
       75% { transform: translate(310px, 140px) rotate(-8deg); }
     }
 
-    /* Barra superior minimalista para niños */
     .hud-top {
       position: absolute;
-      top: 16px;
+      top: 14px;
       left: 20px;
       right: 20px;
       display: flex;
@@ -130,10 +122,10 @@
     }
 
     .hud-pill {
-      background: rgba(255, 255, 255, 0.92);
-      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 7px 16px;
       border-radius: 30px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: bold;
       color: #2e7d32;
       box-shadow: 0 6px 14px rgba(0,0,0,0.12);
@@ -147,9 +139,9 @@
       background: #ffffff;
       border: 3px solid #81c784;
       border-radius: 50%;
-      width: 46px;
-      height: 46px;
-      font-size: 1.3rem;
+      width: 44px;
+      height: 44px;
+      font-size: 1.25rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -161,54 +153,61 @@
 
     .icon-btn:hover { transform: scale(1.1); }
 
-    /* Burbuja de diálogo del Lorax */
+    /* Burbuja de texto de la historia del Lorax */
     .lorax-speech {
       position: absolute;
-      top: 72px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.97);
       border: 5px solid #ff9800;
-      border-radius: 32px;
-      padding: 14px 30px;
-      font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+      border-radius: 28px;
+      padding: 12px 26px;
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      line-height: 1.3;
       font-weight: bold;
       color: #3e2723;
       text-align: center;
       box-shadow: 0 12px 25px rgba(0,0,0,0.18);
       z-index: 25;
-      max-width: 85%;
+      width: 88%;
+      max-width: 820px;
       cursor: pointer;
       transition: transform 0.2s;
     }
 
-    .lorax-speech:hover { transform: translateX(-50%) scale(1.03); }
+    .lorax-speech:hover { transform: translateX(-50%) scale(1.02); }
 
     .lorax-speech::after {
       content: '';
       position: absolute;
-      bottom: -20px;
-      left: 28%;
-      border-width: 20px 18px 0;
+      bottom: -18px;
+      left: 22%;
+      border-width: 18px 16px 0;
       border-style: solid;
       border-color: #ff9800 transparent;
       display: block;
       width: 0;
     }
 
-    /* Contenedor del Personaje Lorax */
+    .story-line-sub {
+      display: block;
+      font-size: 0.85em;
+      color: #e65100;
+      margin-top: 3px;
+    }
+
     #lorax-actor {
       position: absolute;
-      bottom: 8%;
-      left: 8%;
-      width: clamp(170px, 22vw, 240px);
-      height: clamp(200px, 26vw, 280px);
+      bottom: 7%;
+      left: 7%;
+      width: clamp(160px, 21vw, 230px);
+      height: clamp(190px, 25vw, 270px);
       z-index: 15;
       transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
       cursor: pointer;
     }
 
-    /* Animaciones del Lorax */
     .lorax-idle { animation: loraxBreathe 2.4s infinite ease-in-out; }
     .lorax-jump { animation: loraxJump 0.55s infinite ease-in-out; }
     .lorax-happy { animation: loraxWiggle 0.6s infinite alternate ease-in-out; }
@@ -228,7 +227,6 @@
       100% { transform: rotate(5deg) scale(1.03); }
     }
 
-    /* Bigote del Lorax */
     #lorax-mustache-group {
       transform-origin: 110px 132px;
       transition: transform 0.2s ease;
@@ -252,14 +250,12 @@
       100% { transform: rotate(16deg) translateY(-20px) scale(1.15); }
     }
 
-    /* Área interactiva central/derecha */
     #interactive-zone {
       position: absolute;
       inset: 0;
       z-index: 12;
     }
 
-    /* Parche de tierra donde crece la semilla */
     #soil-mound {
       position: absolute;
       bottom: 8%;
@@ -295,7 +291,6 @@
       transform: scale(1.1);
     }
 
-    /* Semilla mágica arrastrable */
     #magic-seed {
       position: absolute;
       bottom: 18%;
@@ -316,13 +311,12 @@
       100% { transform: scale(1.16) rotate(6deg); filter: drop-shadow(0 0 26px #fff176); }
     }
 
-    /* Sol interactivo (Escena 2) */
     #interactive-sun {
       position: absolute;
-      top: 14%;
+      top: 22%;
       right: 10%;
-      width: 140px;
-      height: 140px;
+      width: 135px;
+      height: 135px;
       cursor: pointer;
       z-index: 18;
       transition: transform 0.4s ease, filter 0.4s ease;
@@ -331,38 +325,36 @@
     #interactive-sun:hover { transform: scale(1.08); }
 
     .sun-awake {
-      transform: scale(1.28) !important;
+      transform: scale(1.25) !important;
       filter: drop-shadow(0 0 40px #ffd600);
       animation: sunSpin 14s linear infinite;
     }
 
     @keyframes sunSpin {
-      from { transform: scale(1.28) rotate(0deg); }
-      to { transform: scale(1.28) rotate(360deg); }
+      from { transform: scale(1.25) rotate(0deg); }
+      to { transform: scale(1.25) rotate(360deg); }
     }
 
-    /* Rayos de sol */
     #sun-beams {
       position: absolute;
       top: 0;
       right: 0;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 85% 20%, rgba(255, 241, 118, 0.55) 0%, rgba(255, 241, 118, 0) 65%);
+      background: radial-gradient(circle at 85% 25%, rgba(255, 241, 118, 0.55) 0%, rgba(255, 241, 118, 0) 65%);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.8s ease;
       z-index: 5;
     }
 
-    /* Nube de lluvia y regadera (Escena 3) */
     #rain-cloud {
       position: absolute;
-      top: 15%;
+      top: 23%;
       left: 58%;
       transform: translateX(-50%);
-      width: 190px;
-      height: 120px;
+      width: 185px;
+      height: 115px;
       cursor: pointer;
       z-index: 18;
       transition: transform 0.2s;
@@ -386,7 +378,6 @@
       transform: rotate(-42deg) !important;
     }
 
-    /* Gotas de lluvia */
     .raindrop {
       position: absolute;
       width: 8px;
@@ -400,21 +391,20 @@
 
     @keyframes dropFall {
       0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(270px); opacity: 0.2; }
+      100% { transform: translateY(250px); opacity: 0.2; }
     }
 
-    /* Controles de Viento y Micrófono (Escena 4) */
     .wind-panel {
       position: absolute;
       bottom: 14%;
-      right: 8%;
+      right: 6%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       z-index: 22;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 16px 22px;
       border-radius: 28px;
       border: 4px solid #4fc3f7;
       box-shadow: 0 12px 28px rgba(0,0,0,0.18);
@@ -424,8 +414,8 @@
       background: linear-gradient(180deg, #ff9800 0%, #f57c00 100%);
       color: white;
       border: none;
-      padding: 16px 32px;
-      font-size: 1.45rem;
+      padding: 14px 28px;
+      font-size: 1.35rem;
       font-family: var(--font-kids);
       font-weight: bold;
       border-radius: 50px;
@@ -449,10 +439,9 @@
       box-shadow: 0 7px 0 #1b5e20;
     }
 
-    /* Medidor visual de soplido */
     .mic-meter-wrap {
-      width: 220px;
-      height: 22px;
+      width: 210px;
+      height: 20px;
       background: #e0f7fa;
       border-radius: 14px;
       overflow: hidden;
@@ -466,7 +455,6 @@
       transition: width 0.08s linear;
     }
 
-    /* Hojas volando en el viento */
     .flying-leaf {
       position: absolute;
       width: 34px;
@@ -484,14 +472,13 @@
       100% { transform: translate(1200px, 30px) rotate(480deg); opacity: 0; }
     }
 
-    /* Brote y Flor mágica (Escena 5) */
     #plant-container {
       position: absolute;
       bottom: 12%;
       left: 58%;
       transform: translateX(-50%);
       width: 220px;
-      height: 320px;
+      height: 310px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -499,7 +486,6 @@
       z-index: 18;
     }
 
-    /* Botón de siguiente escena */
     #next-scene-btn {
       position: absolute;
       bottom: 20px;
@@ -515,7 +501,6 @@
       100% { transform: scale(1); }
     }
 
-    /* Pantalla de Inicio */
     #start-screen {
       position: absolute;
       inset: 0;
@@ -554,7 +539,6 @@
       font-size: 1.15rem;
     }
 
-    /* Partículas brillantes */
     .sparkle {
       position: absolute;
       width: 14px;
@@ -594,7 +578,6 @@
     <div class="forest-bg" id="forest-bg">
       <div id="sun-beams"></div>
 
-      <!-- Nubes flotantes -->
       <svg class="bg-cloud" style="top: 8%; left: 5%;" width="120" height="60" viewBox="0 0 120 60">
         <path d="M25,50 H95 A20,20 0 0,0 95,15 A28,28 0 0,0 42,12 A18,18 0 0,0 25,50 Z" fill="#ffffff"/>
       </svg>
@@ -602,7 +585,6 @@
         <path d="M25,50 H95 A20,20 0 0,0 95,15 A28,28 0 0,0 42,12 A18,18 0 0,0 25,50 Z" fill="#ffffff"/>
       </svg>
 
-      <!-- Árboles Truffula de colores -->
       <div class="tree" id="tree-1" style="left: 2%; width: 140px;">
         <svg viewBox="0 0 140 240">
           <path d="M64,240 Q58,150 68,85 L78,85 Q70,150 76,240 Z" fill="#ffd54f" stroke="#ffb300" stroke-width="3"/>
@@ -619,7 +601,6 @@
         </svg>
       </div>
 
-      <!-- Mariposa -->
       <svg class="butterfly" viewBox="0 0 50 50">
         <ellipse cx="16" cy="20" rx="12" ry="9" fill="#ab47bc" transform="rotate(-20 16 20)"/>
         <ellipse cx="34" cy="20" rx="12" ry="9" fill="#ce93d8" transform="rotate(20 34 20)"/>
@@ -628,7 +609,6 @@
         <rect x="23" y="14" width="4" height="22" rx="2" fill="#3e2723"/>
       </svg>
 
-      <!-- Honguitos y flores decorativas -->
       <svg style="position:absolute; bottom:6%; right:22%; width:65px;" viewBox="0 0 80 80">
         <rect x="33" y="42" width="14" height="28" rx="5" fill="#fff8e1"/>
         <path d="M12,45 C12,18 68,18 68,45 Z" fill="#e53935"/>
@@ -647,9 +627,10 @@
       </div>
     </div>
 
-    <!-- Burbuja de texto corto del Lorax -->
+    <!-- Burbuja de texto de la historia -->
     <div class="lorax-speech" id="lorax-bubble" onclick="repeatCurrentLine()">
       "Oh! What's this? A little seed!"
+      <span class="story-line-sub">"Can you help me?"</span>
     </div>
 
     <!-- Personaje Principal: El Lorax -->
@@ -665,9 +646,6 @@
   </div>
 
   <script>
-    // ========================================================
-    // 1. MOTOR DE AUDIO (Efectos de sonido + Voz en Inglés)
-    // ========================================================
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
@@ -772,12 +750,12 @@
     }
 
     let currentSpokenText = "";
-    function loraxSpeak(text) {
-      currentSpokenText = text;
-      document.getElementById('lorax-bubble').innerText = `"${text}"`;
+    function loraxSpeak(mainLine, subLine = "") {
+      currentSpokenText = subLine ? `${mainLine} ${subLine}` : mainLine; const bubble = document.getElementById('lorax-bubble'); bubble.innerHTML = subLine ? `"${mainLine}"<span class="story-line-sub">"${subLine}"</span>` : `"${mainLine}"`;
+
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
+        const utt = new SpeechSynthesisUtterance(currentSpokenText);
         utt.lang = 'en-US';
         utt.rate = 0.88;
         utt.pitch = 1.25;
@@ -786,12 +764,18 @@
     }
 
     function repeatCurrentLine() {
-      if (currentSpokenText) loraxSpeak(currentSpokenText);
+      if (currentSpokenText) {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utt = new SpeechSynthesisUtterance(currentSpokenText);
+          utt.lang = 'en-US';
+          utt.rate = 0.88;
+          utt.pitch = 1.25;
+          window.speechSynthesis.speak(utt);
+        }
+      }
     }
 
-    // ========================================================
-    // 2. ILUSTRACIÓN SVG CONSISTENTE DEL LORAX
-    // ========================================================
     function renderLoraxSVG(expression = 'smile', mustacheMode = 'breeze') {
       let eyesSVG = '';
       if (expression === 'closed') {
@@ -841,36 +825,25 @@
             </linearGradient>
           </defs>
 
-          <!-- Piernas cortas -->
           <rect x="78" y="210" width="22" height="32" rx="11" fill="#e65100"/>
           <rect x="120" y="210" width="22" height="32" rx="11" fill="#e65100"/>
 
-          <!-- Brazos peludos -->
           <ellipse cx="46" cy="155" rx="22" ry="14" fill="url(#furGrad)" transform="rotate(-25 46 155)"/>
           <ellipse cx="174" cy="155" rx="22" ry="14" fill="url(#furGrad)" transform="rotate(25 174 155)"/>
 
-          <!-- Cuerpo redondo peludo estilo 3D -->
           <path d="M 110 34 C 155 34, 178 75, 176 135 C 175 195, 152 225, 110 225 C 68 225, 45 195, 44 135 C 42 75, 65 34, 110 34 Z" fill="url(#furGrad)"/>
           
-          <!-- Mechón de pelo en la cabeza -->
           <path d="M 96 36 Q 105 14 114 34 Q 124 16 128 38" fill="#ff9100" stroke="#e65100" stroke-width="2"/>
 
-          <!-- Cejas amarillas expresivas -->
           <path d="M 68 72 Q 86 60 102 74" stroke="#ffea00" stroke-width="11" fill="none" stroke-linecap="round"/>
           <path d="M 118 74 Q 134 60 152 72" stroke="#ffea00" stroke-width="11" fill="none" stroke-linecap="round"/>
 
-          <!-- Ojos -->
-          ${eyesSVG}
+          ${eyesSVG}${mouthSVG}
 
-          <!-- Boca -->
-          ${mouthSVG}
-
-          <!-- Gran Bigote Amarillo -->
           <g id="lorax-mustache-group" class="${mustacheClass}">
             <path d="M 110 116 C 85 104, 42 115, 36 144 C 48 142, 60 137, 68 148 C 82 144, 98 138, 110 132 C 122 138, 138 144, 152 148 C 160 137, 172 142, 184 144 C 178 115, 135 104, 110 116 Z" fill="url(#mustacheGrad)" stroke="#f9a825" stroke-width="2"/>
           </g>
 
-          <!-- Nariz redonda naranja -->
           <ellipse cx="110" cy="112" rx="13" ry="10" fill="#ff6d00" stroke="#bf360c" stroke-width="2"/>
           <ellipse cx="106" cy="109" rx="4" ry="2.5" fill="#ffcc80"/>
         </svg>
@@ -901,9 +874,6 @@
       }
     }
 
-    // ========================================================
-    // 3. CONTROL DE LAS 5 ESCENAS INTERACTIVAS
-    // ========================================================
     let sceneIndex = 0;
     let micStream = null;
     let micAnimId = null;
@@ -938,7 +908,6 @@
       if (sceneIndex < 4) {
         loadScene(sceneIndex + 1);
       } else {
-        // Reiniciar aventura
         document.getElementById('app-frame').classList.remove('sun-boost');
         document.getElementById('sun-beams').style.opacity = '0';
         loadScene(0);
@@ -953,13 +922,10 @@
       nextBtn.style.display = 'none';
       nextBtn.innerText = idx === 4 ? '🔄 PLAY AGAIN' : 'NEXT ➡';
 
-      // ------------------------------------------------------
-      // ESCENA 1: THE MYSTERIOUS SEED
-      // ------------------------------------------------------
       if (idx === 0) {
         badge.innerText = '1 / 5 • 🌱 THE SEED';
         updateLorax('surprised', 'breeze', 'lorax-idle');
-        loraxSpeak("Oh! What's this? A little seed! Can you help me?");
+        loraxSpeak("Oh! What's this? A little seed!", "Can you help me?");
 
         zone.innerHTML = `
           <div id="soil-mound">
@@ -972,17 +938,13 @@
             </svg>
           </div>
         `;
-
         setupSeedDrag();
       }
 
-      // ------------------------------------------------------
-      // ESCENA 2: THE MAGIC OF SUNSHINE
-      // ------------------------------------------------------
       else if (idx === 1) {
         badge.innerText = '2 / 5 • ☀️ SUNSHINE';
         updateLorax('smile', 'breeze', 'lorax-idle');
-        loraxSpeak("Maybe it needs sunshine! Let's wake up the sun!");
+        loraxSpeak("Maybe it needs sunshine!", "Let's wake up the sun!");
 
         zone.innerHTML = `
           <div id="soil-mound">
@@ -1001,7 +963,6 @@
                 <line x1="42" y1="118" x2="28" y2="132"/>
               </g>
               <circle cx="80" cy="80" r="46" fill="#ffeb3b" stroke="#fbc02d" stroke-width="4"/>
-              <!-- Carita dormida del sol -->
               <path d="M 60 76 Q 67 84 74 76" stroke="#e65100" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <path d="M 86 76 Q 93 84 100 76" stroke="#e65100" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <path d="M 72 95 Q 80 103 88 95" stroke="#e65100" stroke-width="3.5" fill="none" stroke-linecap="round"/>
@@ -1010,354 +971,14 @@
         `;
       }
 
-      // ------------------------------------------------------
-      // ESCENA 3: DRIP, DROP! (WATER)
-      // ------------------------------------------------------
       else if (idx === 2) {
         badge.innerText = '3 / 5 • 💧 WATER';
         updateLorax('smile', 'breeze', 'lorax-idle');
-        loraxSpeak("Oh! Water! Let's give our little seed a drink!");
+        loraxSpeak("Oh! Water!", "Let's give our little seed a drink!");
 
         zone.innerHTML = `
           <div id="soil-mound">
             <div id="soil-hole" class="covered"></div>
           </div>
 
-          <!-- Nube clicable -->
-          <div id="rain-cloud" onclick="makeItRain()">
-            <svg viewBox="0 0 200 120" width="100%" height="100%">
-              <path d="M45,95 H155 A32,32 0 0,0 155,35 A45,45 0 0,0 70,28 A28,28 0 0,0 45,95 Z" fill="#90caf9" stroke="#42a5f5" stroke-width="4"/>
-              <circle cx="85" cy="60" r="5" fill="#1565c0"/>
-              <circle cx="115" cy="60" r="5" fill="#1565c0"/>
-              <path d="M 92 72 Q 100 80 108 72" stroke="#1565c0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            </svg>
-          </div>
-
-          <!-- Regadera arrastrable -->
-          <div id="watering-can" title="Drag me to the soil!">
-            <svg viewBox="0 0 140 120" width="100%" height="100%">
-              <path d="M 45 45 L 15 25 L 10 35 L 42 60 Z" fill="#26c6da"/>
-              <ellipse cx="12" cy="30" rx="5" ry="10" fill="#00acc1" transform="rotate(-30 12 30)"/>
-              <rect x="42" y="38" width="58" height="58" rx="14" fill="#00bcd4" stroke="#00838f" stroke-width="3"/>
-              <path d="M 100 45 C 125 45, 125 85, 100 85" stroke="#00838f" stroke-width="8" fill="none"/>
-            </svg>
-          </div>
-        `;
-
-        setupWateringCanDrag();
-      }
-
-      // ------------------------------------------------------
-      // ESCENA 4: THE BIG WIND CHALLENGE (MICROPHONE + FALLBACK)
-      // ------------------------------------------------------
-      else if (idx === 3) {
-        badge.innerText = '4 / 5 • 🌬️ AIR & WIND';
-        updateLorax('smile', 'breeze', 'lorax-idle');
-        loraxSpeak("Can you make some wind? Let's blow together!");
-
-        zone.innerHTML = `
-          <div id="soil-mound" class="wet">
-            <div id="soil-hole" class="covered"></div>
-          </div>
-
-          <div class="wind-panel">
-            <button class="big-kid-btn blue" id="mic-enable-btn" onclick="enableMicrophone()">
-              🎤 USE MICROPHONE
-            </button>
-            <div class="mic-meter-wrap" id="mic-meter-box" style="display:none;">
-              <div id="mic-meter-fill"></div>
-            </div>
-            <button class="big-kid-btn" onmousedown="triggerBigWind()" ontouchstart="triggerBigWind()">
-              🌬️ MAKE WIND!
-            </button>
-          </div>
-        `;
-      }
-
-      // ------------------------------------------------------
-      // ESCENA 5: THE LITTLE MIRACLE (GROW!)
-      // ------------------------------------------------------
-      else if (idx === 4) {
-        badge.innerText = '5 / 5 • 🌸 GROW!';
-        updateLorax('surprised', 'breeze', 'lorax-jump');
-        loraxSpeak("Look! Look! It's growing! Tap the sprout!");
-
-        zone.innerHTML = `
-          <div id="soil-mound" class="wet"></div>
-          <div id="plant-container" onclick="growFlowerStep()">
-            <svg id="flower-svg" viewBox="0 0 220 320" width="100%" height="100%">
-              <!-- Tallo -->
-              <path id="plant-stem" d="M 110 295 Q 105 275 110 255" stroke="#43a047" stroke-width="10" fill="none" stroke-linecap="round"/>
-              <!-- Hojas iniciales -->
-              <path id="leaf-left" d="M 108 270 Q 82 258 88 278 Q 102 282 108 270 Z" fill="#66bb6a"/>
-              <path id="leaf-right" d="M 112 265 Q 138 253 132 273 Q 118 277 112 265 Z" fill="#81c784"/>
-              <!-- Flor (oculta al principio) -->
-              <g id="bloom-head" transform="translate(110, 110) scale(0)">
-                <circle cx="0" cy="-34" r="24" fill="#ff4081"/>
-                <circle cx="32" cy="-12" r="24" fill="#ff80ab"/>
-                <circle cx="22" cy="28" r="24" fill="#ff4081"/>
-                <circle cx="-22" cy="28" r="24" fill="#ff80ab"/>
-                <circle cx="-32" cy="-12" r="24" fill="#ff4081"/>
-                <circle cx="0" cy="0" r="22" fill="#ffea00" stroke="#fbc02d" stroke-width="3"/>
-                <circle cx="-7" cy="-4" r="3" fill="#3e2723"/>
-                <circle cx="7" cy="-4" r="3" fill="#3e2723"/>
-                <path d="M -7 6 Q 0 13 7 6" stroke="#3e2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              </g>
-            </svg>
-          </div>
-        `;
-        flowerStage = 0;
-      }
-    }
-
-    // ========================================================
-    // 4. MECÁNICAS INTERACTIVAS POR ESCENA
-    // ========================================================
-
-    // --- ESCENA 1: Arrastrar semilla al hoyo ---
-    function setupSeedDrag() {
-      const seed = document.getElementById('magic-seed');
-      const mound = document.getElementById('soil-mound');
-      const hole = document.getElementById('soil-hole');
-      let dragging = false;
-      let planted = false;
-
-      seed.addEventListener('pointerdown', (e) => {
-        if (planted) return;
-        dragging = true;
-        playSFX('sparkle');
-        spawnSparkles(e.clientX, e.clientY, 8);
-        seed.setPointerCapture(e.pointerId);
-      });
-
-      seed.addEventListener('pointermove', (e) => {
-        if (!dragging || planted) return;
-        const frameRect = document.getElementById('app-frame').getBoundingClientRect();
-        seed.style.left = (e.clientX - frameRect.left - 34) + 'px';
-        seed.style.top = (e.clientY - frameRect.top - 34) + 'px';
-        seed.style.bottom = 'auto';
-      });
-
-      seed.addEventListener('pointerup', () => {
-        if (!dragging || planted) return;
-        dragging = false;
-
-        const seedRect = seed.getBoundingClientRect();
-        const moundRect = mound.getBoundingClientRect();
-
-        const overlap = !(
-          seedRect.right < moundRect.left ||
-          seedRect.left > moundRect.right ||
-          seedRect.bottom < moundRect.top ||
-          seedRect.top > moundRect.bottom
-        );
-
-        if (overlap) {
-          planted = true;
-          seed.style.display = 'none';
-          hole.classList.add('covered');
-          playSFX('celebrate');
-          spawnSparkles(moundRect.left + 110, moundRect.top + 30, 18);
-          updateLorax('laugh', 'breeze', 'lorax-jump');
-          loraxSpeak("Yay! Good job! Sleep tight, little seed!");
-          document.getElementById('next-scene-btn').style.display = 'block';
-        }
-      });
-    }
-
-    // --- ESCENA 2: Despertar al Sol ---
-    let sunAwake = false;
-    function wakeUpSun() {
-      const sun = document.getElementById('interactive-sun');
-      playSFX('sun');
-      sun.classList.add('sun-awake');
-      document.getElementById('sun-beams').style.opacity = '1';
-      document.getElementById('app-frame').classList.add('sun-boost');
-
-      const rect = sun.getBoundingClientRect();
-      spawnSparkles(rect.left + 70, rect.top + 70, 20);
-
-      updateLorax('closed', 'breeze', 'lorax-happy');
-      loraxSpeak("Mmm! Warm sunshine! Raise your arms like the sun!");
-      document.getElementById('next-scene-btn').style.display = 'block';
-    }
-
-    // --- ESCENA 3: Lluvia y Regadera ---
-    let waterCount = 0;
-    function spawnRaindrops(originX, originY, amount = 14) {
-      const frame = document.getElementById('app-frame');
-      for (let i = 0; i < amount; i++) {
-        setTimeout(() => {
-          playSFX('drop');
-          const drop = document.createElement('div');
-          drop.className = 'raindrop';
-          drop.style.left = (originX + (Math.random() * 110 - 55)) + 'px';
-          drop.style.top = originY + 'px';
-          frame.appendChild(drop);
-          setTimeout(() => drop.remove(), 800);
-        }, i * 70);
-      }
-
-      waterCount++;
-      if (waterCount >= 1) {
-        document.getElementById('soil-mound').classList.add('wet');
-        updateLorax('laugh', 'breeze', 'lorax-jump');
-        loraxSpeak("Drip, drop! Drink up, little seed!");
-        document.getElementById('next-scene-btn').style.display = 'block';
-      }
-    }
-
-    function makeItRain() {
-      const cloud = document.getElementById('rain-cloud');
-      const rect = cloud.getBoundingClientRect();
-      const frameRect = document.getElementById('app-frame').getBoundingClientRect();
-      spawnRaindrops(rect.left - frameRect.left + 95, rect.top - frameRect.top + 85, 16);
-    }
-
-    function setupWateringCanDrag() {
-      waterCount = 0;
-      const can = document.getElementById('watering-can');
-      const mound = document.getElementById('soil-mound');
-      let dragging = false;
-
-      can.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        can.setPointerCapture(e.pointerId);
-      });
-
-      can.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const frameRect = document.getElementById('app-frame').getBoundingClientRect();
-        can.style.left = (e.clientX - frameRect.left - 55) + 'px';
-        can.style.top = (e.clientY - frameRect.top - 50) + 'px';
-        can.style.right = 'auto';
-        can.style.bottom = 'auto';
-
-        const canRect = can.getBoundingClientRect();
-        const moundRect = mound.getBoundingClientRect();
-        if (Math.abs(canRect.left - moundRect.left) < 160 && canRect.top < moundRect.top) {
-          if (!can.classList.contains('pouring')) {
-            can.classList.add('pouring');
-            spawnRaindrops(canRect.left - frameRect.left + 10, canRect.top - frameRect.top + 45, 12);
-          }
-        }
-      });
-
-      can.addEventListener('pointerup', () => {
-        dragging = false;
-        can.classList.remove('pouring');
-      });
-    }
-
-    // --- ESCENA 4: Viento en tiempo real (Micrófono o Botón) ---
-    let windCooldown = false;
-    function triggerBigWind() {
-      if (windCooldown) return;
-      windCooldown = true;
-
-      playSFX('wind');
-      updateLorax('surprised', 'wind', 'lorax-happy');
-      loraxSpeak("WHOA! What a BIG wind! Hahaha!");
-
-      document.getElementById('tree-1').classList.add('sway-fast');
-      document.getElementById('tree-2').classList.add('sway-fast');
-
-      // Hojas volando
-      const frame = document.getElementById('app-frame');
-      for (let i = 0; i < 14; i++) {
-        setTimeout(() => {
-          const leaf = document.createElement('div');
-          leaf.className = 'flying-leaf';
-          leaf.style.top = (120 + Math.random() * 340) + 'px';
-          leaf.style.background = i % 2 === 0 ? '#ff7043' : '#ffca28';
-          frame.appendChild(leaf);
-          setTimeout(() => leaf.remove(), 1400);
-        }, i * 80);
-      }
-
-      document.getElementById('next-scene-btn').style.display = 'block';
-
-      setTimeout(() => {
-        updateLorax('laugh', 'breeze', 'lorax-idle');
-        document.getElementById('tree-1').classList.remove('sway-fast');
-        document.getElementById('tree-2').classList.remove('sway-fast');
-        windCooldown = false;
-      }, 1700);
-    }
-
-    async function enableMicrophone() {
-      const btn = document.getElementById('mic-enable-btn');
-      const meterBox = document.getElementById('mic-meter-box');
-      const meterFill = document.getElementById('mic-meter-fill');
-
-      try {
-        ensureAudio();
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        btn.innerText = '🎤 BLOW NOW!';
-        btn.style.background = '#43a047';
-        meterBox.style.display = 'block';
-
-        const source = audioCtx.createMediaStreamSource(micStream);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        source.connect(analyser);
-
-        const dataArray = new Uint8Array(analyser.frequencyBinCount);
-
-        function checkBlow() {
-          analyser.getByteFrequencyData(dataArray);
-          let sum = 0;
-          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
-          const avg = sum / dataArray.length;
-          const percent = Math.min(100, Math.round(avg * 1.8));
-          meterFill.style.width = percent + '%';
-
-          if (avg > 34) {
-            triggerBigWind();
-          }
-          micAnimId = requestAnimationFrame(checkBlow);
-        }
-        checkBlow();
-      } catch (err) {
-        btn.innerText = '🎤 MIC BLOCKED — USE BUTTON BELOW';
-        btn.disabled = true;
-        btn.style.opacity = '0.6';
-      }
-    }
-
-    // --- ESCENA 5: Crecimiento de la Flor ---
-    let flowerStage = 0;
-    function growFlowerStep() {
-      flowerStage++;
-      const stem = document.getElementById('plant-stem');
-      const leafL = document.getElementById('leaf-left');
-      const leafR = document.getElementById('leaf-right');
-      const bloom = document.getElementById('bloom-head');
-      const rect = document.getElementById('plant-container').getBoundingClientRect();
-
-      playSFX('grow');
-      spawnSparkles(rect.left + 110, rect.top + 180, 15);
-
-      if (flowerStage === 1) {
-        stem.setAttribute('d', 'M 110 295 Q 100 230 110 185');
-        leafL.setAttribute('d', 'M 107 235 Q 60 215 72 248 Q 95 255 107 235 Z');
-        leafR.setAttribute('d', 'M 113 215 Q 160 195 148 228 Q 125 235 113 215 Z');
-        loraxSpeak("Grow, little seed, grow! Tap again!");
-        updateLorax('laugh', 'breeze', 'lorax-jump');
-      } else if (flowerStage >= 2) {
-        stem.setAttribute('d', 'M 110 295 Q 102 200 110 115');
-        bloom.style.transition = 'transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
-        bloom.setAttribute('transform', 'translate(110, 110) scale(1.25)');
-        playSFX('celebrate');
-        spawnSparkles(rect.left + 110, rect.top + 90, 28);
-        updateLorax('laugh', 'breeze', 'lorax-jump');
-        loraxSpeak("We did it! Thank you, Nature Helpers! Look at our beautiful flower!");
-        document.getElementById('next-scene-btn').style.display = 'block';
-      }
-    }
-
-    // Dibujar al Lorax en la pantalla de bienvenida
-    document.getElementById('start-lorax-preview').innerHTML = renderLoraxSVG('smile', 'breeze');
-  </script>
-</body>
-</html>
+          <div id="rain-cloud" onclick="make
